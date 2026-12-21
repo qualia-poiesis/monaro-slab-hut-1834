@@ -1,0 +1,77 @@
+{
+  "archive_pattern": "3-part-open-master-and-sealed-qualia",
+  "asset_uri": "qualia://poiesis/monaro-slab-hut-1834/v2-pbr-clean",
+  "part_1_editable_open_masters": {
+    "interchange_targets": [
+      "glb",
+      "openusd_usda"
+    ],
+    "klod_tiers": {
+      "KLOD0": {
+        "max_joints": 256,
+        "target": "hero_cinema_native_gpu"
+      },
+      "KLOD1": {
+        "max_joints": 128,
+        "target": "interactive_native_and_webgpu"
+      },
+      "KLOD2": {
+        "max_joints": 24,
+        "target": "constrained_wasm_webgl2"
+      },
+      "KLOD3": {
+        "max_joints": 1,
+        "target": "crowd_horizon_impostor_impo_v2"
+      }
+    },
+    "source_format": "glb",
+    "source_path": "C:\\github\\poiesis\\monaro-slab-hut-1834\\colab_v1\\monaro_slab_hut_pbr_v1.glb",
+    "source_sha256": "4218c356c6e5f595107f7b31bbe63033871e09e7401ae46ec87938500947c63c",
+    "spectral_and_pbr_maps": [
+      "textures/tex_00.png",
+      "textures/tex_01.png"
+    ]
+  },
+  "part_2_semantic_provenance_and_governance": {
+    "attribution_notice": "Copyright (c) 2026 Timothy Charles Holborn (history.civics.au / Poiesis Permissive Commons). Clean subject-only delighted multi-view PBR mesh synthesized via Hunyuan3D-2.1 (Tencent Hunyuan Non-Commercial License) from 1834 Monaro/Kariwon archival stockman's hut descriptions (Lhotsky 1835). CC BY-NC-ND 4.0 during development transitioning to Permissive Commons (PC-PAYDOWN-1.0).",
+    "creator": "Timothy Charles Holborn / Webizen AI Synth + Colab L4 Hunyuan3D-2.1 PBR",
+    "license_tier": "https://ns.webcivics.net/source-asset-licensing/AuthorMoralRightsQualiaCcByNcNd",
+    "manifest_q42_yaml": "manifest.q42.yaml",
+    "provenance_n3": "monaro_slab_hut_pbr_v1-provenance.n3",
+    "shacl_and_n3_licensing_ontology": "source-asset-licensing.n3",
+    "spdx_license": "CC-BY-NC-ND-4.0"
+  },
+  "part_3_sealed_qualia_embodiment": {
+    "archetype_10d": "monaro_slab_hut_pbr_v1-archetype.10d",
+    "archetype_10d_crc32c": 2774785890,
+    "archetype_10d_sha256": "2ec8bc62847f1f6b473d7292363dc9e117aa8dfbb57f80930e26b5c66d75bc0f",
+    "emf_first_v4_readiness": {
+      "band_validity_mask": 1,
+      "band_validity_mask_hex": "0x0001",
+      "cbld_0x0305_present": true,
+      "container_magic": "Q42EMF64",
+      "container_version": 4,
+      "default_standpoint": "HumanPhotopicD65",
+      "emf_source_class": "UpliftedRgbPrior",
+      "epistemic_class": "VIS_ONLY",
+      "fail_closed_non_visible": true,
+      "holo_0x0306_present": true,
+      "impostor_section_present": false,
+      "impostor_v2_header_bytes": 128,
+      "impostor_v2_plane_align_bytes": 64,
+      "impostor_v2_tag": "IMPO",
+      "impostor_v2_version": 2,
+      "mat4_binding_tag": "MEMF",
+      "mat4_material_section_present": true,
+      "mstr_0x0304_present": true,
+      "physiological_iovr_v2_bytes": 8,
+      "schema_134_epistemic_class": "ModelEstimate",
+      "skeletal_section_present": false
+    },
+    "mode_b_scene_instances": [],
+    "ovoxel_volumetric_sidecar": false
+  },
+  "prolog_sentinel_42mib_enforced_on_q42": true,
+  "quality_profile": "exhibit",
+  "schema": "synth.open-master-archive/v1"
+}

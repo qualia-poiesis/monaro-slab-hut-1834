@@ -1,0 +1,111 @@
+{
+  "schema": "synth.asset.changelog/v1",
+  "asset_id": "qualia://poiesis/monaro-slab-hut-1834/v2-pbr-clean",
+  "head_rev": 1,
+  "total_effort_minutes": 0,
+  "revisions": [
+    {
+      "rev_number": 1,
+      "revision_id": "r1",
+      "predecessor_ids": [],
+      "action": "Convert3D",
+      "created_at_epoch_s": 1797849259,
+      "user": {
+        "did": "Timothy Charles Holborn / Webizen AI Synth + Colab L4 Hunyuan3D-2.1 PBR",
+        "display_name": "Timothy Charles Holborn / Webizen AI Synth + Colab L4 Hunyuan3D-2.1 PBR",
+        "role": "Steward",
+        "organization": "Webizen / Qualia",
+        "jurisdiction": "AU",
+        "work_status": "SelfFunded"
+      },
+      "agent": {
+        "agent_id": "agent-synth-mcp",
+        "model_name": "Antigravity Agent",
+        "model_version": "2026-11",
+        "role": "authoring",
+        "within_validated_scope": true
+      },
+      "harness": {
+        "harness_name": "Webizen AI Synth 3D Converter",
+        "synth_version": "0.0.41.32",
+        "synth_binary_sha256": null,
+        "gpu_backend": "native",
+        "quality_profile": "exhibit"
+      },
+      "source_vibe_sha256": "4218c356c6e5f595107f7b31bbe63033871e09e7401ae46ec87938500947c63c",
+      "outputs_merkle_root": "cb735417895bc4b2b15e7d9221e60e4b7a5aabdc73ff7ec2000d917113a83b85",
+      "hmc_sha256": null,
+      "epistemic_horizon_q42_sha256": null,
+      "changed_resources": [
+        {
+          "key": "monaro_slab_hut_pbr_v1-archetype.10d",
+          "op": "Added",
+          "old_sha256": null,
+          "new_sha256": "2ec8bc62847f1f6b473d7292363dc9e117aa8dfbb57f80930e26b5c66d75bc0f",
+          "bytes": 920896
+        },
+        {
+          "key": "textures/tex_00.png",
+          "op": "Added",
+          "old_sha256": null,
+          "new_sha256": "0c3d52650a90e535a23ece694d4f99621a22dd930c858b12845fb71e374d0868",
+          "bytes": 5047416
+        },
+        {
+          "key": "textures/tex_01.png",
+          "op": "Added",
+          "old_sha256": null,
+          "new_sha256": "23656e076a2fb93c07dc8f176afa11730880703087cf9ea92da011631f77c24d",
+          "bytes": 2831572
+        },
+        {
+          "key": "monaro_slab_hut_pbr_v1-provenance.n3",
+          "op": "Added",
+          "old_sha256": null,
+          "new_sha256": "de0deb1d263e27ffec337944756f2739f8220b4d381d5f026e1f6b1c667da66e",
+          "bytes": 1344
+        },
+        {
+          "key": "monaro_slab_hut_pbr_v1-provenance.q42",
+          "op": "Added",
+          "old_sha256": null,
+          "new_sha256": "a936503eeb2f239b5a4a9058c2c29819ebdfb8a9c3fcf579578d8ea21eeac900",
+          "bytes": 2490
+        },
+        {
+          "key": "monaro_slab_hut_pbr_v1-open-master.json",
+          "op": "Added",
+          "old_sha256": null,
+          "new_sha256": "7b489fe8e5897b83503e27df24a336c3491f781dea583896430fad4c9c879b23",
+          "bytes": 3141
+        },
+        {
+          "key": "manifest.q42.yaml",
+          "op": "Added",
+          "old_sha256": null,
+          "new_sha256": "c5ec17a1714075500825db471861b37f0b52c841e59daade32272e1b63a63c16",
+          "bytes": 1338
+        }
+      ],
+      "economics": {
+        "human_effort_minutes": 0,
+        "capital_advanced_cents": 0,
+        "reimbursable_expense_cents": 0,
+        "currency": "AUD",
+        "work_status": "SelfFunded",
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "local_inference": false,
+        "wall_time_ms": 0,
+        "asset_work_units": 0,
+        "peak_ram_bytes": 0,
+        "estimated_energy_joules": null
+      },
+      "license_contract_digest": "dc595eae5eed8233d400ba2b2268aa5f03c9241a463f1383e60b61ccb1a51ad6",
+      "revision_commitment_sha256": "15c55d0159e0bd19f1f5c11f5559904ec51b794c03cea51d382afdee35c7d894",
+      "attestation_kind": "host_build_attestation",
+      "summary": "Converted 3D asset C:\\github\\poiesis\\monaro-slab-hut-1834\\colab_v1\\monaro_slab_hut_pbr_v1.glb under license CC-BY-NC-ND-4.0"
+    }
+  ]
+}

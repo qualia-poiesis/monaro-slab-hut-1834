@@ -1,0 +1,22 @@
+{
+  "schema": "synth.asset.license-contract/v1",
+  "asset_id": "qualia://poiesis/monaro-slab-hut-1834/v2-pbr-clean",
+  "spdx_or_qualia_id": "CC-BY-NC-ND-4.0",
+  "regime": "QualiaCcByNcNd4",
+  "inalienable_moral_rights": true,
+  "attributed_to": [
+    "Timothy Charles Holborn / Webizen AI Synth + Colab L4 Hunyuan3D-2.1 PBR — Copyright (c) 2026 Timothy Charles Holborn (history.civics.au / Poiesis Permissive Commons). Clean subject-only delighted multi-view PBR mesh synthesized via Hunyuan3D-2.1 (Tencent Hunyuan Non-Commercial License) from 1834 Monaro/Kariwon archival stockman's hut descriptions (Lhotsky 1835). CC BY-NC-ND 4.0 during development transitioning to Permissive Commons (PC-PAYDOWN-1.0)."
+  ],
+  "travels_with_artifact": true,
+  "contract_stage": "draft_proposed",
+  "target_pool_t_cents": 0,
+  "roi_multiplier": 1.0,
+  "settled_s_cents": 0,
+  "discharged_w_cents": 0,
+  "holds_h_cents": 0,
+  "currency": "AUD",
+  "human_rights_no_charge_permitted": true,
+  "extinguishes_on_cost_recovery": false,
+  "ongoing_royalty_bps": 0,
+  "upstream_source_license": "CC-BY-NC-ND-4.0"
+}

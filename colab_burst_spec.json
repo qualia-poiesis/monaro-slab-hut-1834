@@ -1,0 +1,73 @@
+{
+  "schema": "synth.colab-burst-spec/v1",
+  "slug": "monaro-slab-hut-1834",
+  "domain": "made_world",
+  "fiction": false,
+  "asset_uri": "https://qualia.poiesis.org/entities/monaro-slab-hut-1834",
+  "hardware_profile": "profile_a_nvidia_gpu_cuda_vulkan",
+  "preferred_gpus": ["A100", "L4"],
+  "min_vram_gib": 24,
+  "quality_profile": "production16",
+  "auto_convert_10d": true,
+  "export_ovoxel_summary": true,
+  "spdx_license": "CC-BY-NC-ND-4.0",
+  "transition_license": "PC-PAYDOWN-1.0",
+  "license_reference": "https://github.com/mediaprophet/license",
+  "attribution_notice": "Copyright (c) 2026 Timothy Charles Holborn. CC BY-NC-ND 4.0 during development transitioning to Permissive Commons (PC-PAYDOWN-1.0).",
+  "creator": "Timothy Charles Holborn",
+  "out_dir": "C:/github/poiesis/monaro-slab-hut-1834/dist",
+  "pipeline_stages": [
+    {
+      "stage": 1,
+      "routine": "trellis2_image_to_3d",
+      "description": "Generate high-resolution O-Voxel base geometry and 4K PBR archetype of an 1830s Australian colonial Monaro split-slab and stringybark stockman's hut.",
+      "params": {
+        "hardware_profile": "profile_a_nvidia_gpu_cuda_vulkan",
+        "resolution": 1024,
+        "texture_size": 4096,
+        "decimation_target": 150000,
+        "remesh": true,
+        "require_cuda": true,
+        "require_nvdiffrast": true,
+        "require_ovoxel": true,
+        "export_ovoxel_summary": true,
+        "auto_convert_10d": true,
+        "image_path": "poiesis/monaro-slab-hut-1834/source/monaro_slab_hut_1834_reference.png"
+      }
+    },
+    {
+      "stage": 2,
+      "routine": "partcrafter_decompose_3d",
+      "mode": "decompose",
+      "description": "Decompose the hut into reusable Mode-B AREF/IOVR/INST structural parts for Kariwon/Currawang, Mutong, Delegate, and future exhibits.",
+      "params": {
+        "hardware_profile": "profile_a_nvidia_gpu_cuda_vulkan",
+        "target_parts": 6,
+        "mesh_path": "poiesis/monaro-slab-hut-1834/dist/stage1_trellis2_output.glb",
+        "image_path": "poiesis/monaro-slab-hut-1834/source/monaro_slab_hut_1834_reference.png",
+        "auto_convert_10d": true,
+        "expected_part_ids": [
+          "vertical_timber_slabs",
+          "stringybark_roof_sheets",
+          "sapling_frame_and_rafters",
+          "stone_and_clay_chimney",
+          "earth_floor_and_hearth",
+          "slab_door_and_shutter"
+        ]
+      }
+    },
+    {
+      "stage": 3,
+      "routine": "hunyuan3d_shape_and_pbr",
+      "mode": "pbr_only",
+      "description": "Bake delighted 4K PBR surface maps (hand-split greyed eucalypt slabs, fibrous stringybark sheets, Monaro granite hearthstone, pug clay chinking, and rammed earth).",
+      "params": {
+        "hardware_profile": "profile_a_nvidia_gpu_cuda_vulkan",
+        "texture_size": 4096,
+        "mesh_path": "poiesis/monaro-slab-hut-1834/dist/stage2_partcrafter_assembly.glb",
+        "image_path": "poiesis/monaro-slab-hut-1834/source/monaro_slab_hut_1834_reference.png",
+        "auto_convert_10d": true
+      }
+    }
+  ]
+}

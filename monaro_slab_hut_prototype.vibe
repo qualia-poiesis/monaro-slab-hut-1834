@@ -1,0 +1,155 @@
+// Copyright (c) 2026 Timothy Charles Holborn
+// License: CC-BY-NC-ND-4.0 during development, transitioning to Permissive Commons (PC-PAYDOWN-1.0)
+// Entity: https://qualia.poiesis.org/entities/monaro-slab-hut-1834
+// Parametric Open-Master Prototype v0: 1834 Monaro Slab-and-Bark Stockman's Hut
+
+requires [capability("capability.invoke")];
+
+// Shared unit cylinder along Y axis (radius 1.0, height 1.0, y in [-0.5, 0.5], closed caps)
+let cyl = capability.invoke("hypermedia.manifold.revolve", {
+  points: [
+    [0.001, -0.5],
+    [1.0, -0.5],
+    [1.0, 0.5],
+    [0.001, 0.5]
+  ],
+  segments: 14,
+  caps: true
+});
+
+// Material palette (Monaro split eucalypt slabs, clay pug chinking, stringybark roof, granite chimney)
+let slab_a = [0.46, 0.38, 0.29, 1.0];
+let slab_b = [0.39, 0.32, 0.24, 1.0];
+let sapling = [0.51, 0.43, 0.34, 1.0];
+let clay = [0.62, 0.54, 0.41, 1.0];
+let bark = [0.43, 0.30, 0.20, 1.0];
+let bark_dark = [0.35, 0.24, 0.16, 1.0];
+let stone = [0.46, 0.44, 0.40, 1.0];
+let stone_dark = [0.36, 0.34, 0.30, 1.0];
+let door_wood = [0.42, 0.33, 0.23, 1.0];
+let iron = [0.16, 0.16, 0.17, 1.0];
+let interior = [0.07, 0.06, 0.05, 1.0];
+let earth = [0.55, 0.47, 0.36, 1.0];
+
+let hut = capability.invoke("hypermedia.manifold.sweep_assembly_profile", {
+  title: "Monaro Slab-and-Bark Hut 1834 v0",
+  parts: [
+    // === RAMMED EARTH PLINTH & HORIZONTAL SILL LOGS ===
+    { key: "earth_pad", shape: "box", width: 6.40, height: 0.12, depth: 4.50, translation: [-0.25, 0.06, 0.15], color: earth, roughness: 0.96, metallic: 0.0 },
+    { key: "sill_front", mesh: cyl, scale: [0.11, 4.90, 0.11], translation: [0.0, 0.19, 1.56], rotation: [0.0, 0.0, 1.5708], color: sapling, roughness: 0.88, metallic: 0.0, shading: "smooth" },
+    { key: "sill_back", mesh: cyl, scale: [0.11, 4.90, 0.11], translation: [0.0, 0.19, -1.56], rotation: [0.0, 0.0, 1.5708], color: sapling, roughness: 0.88, metallic: 0.0, shading: "smooth" },
+    { key: "sill_right", mesh: cyl, scale: [0.11, 3.25, 0.11], translation: [2.36, 0.19, 0.0], rotation: [1.5708, 0.0, 0.0], color: sapling, roughness: 0.88, metallic: 0.0, shading: "smooth" },
+    { key: "sill_left", mesh: cyl, scale: [0.11, 3.25, 0.11], translation: [-2.36, 0.19, 0.0], rotation: [1.5708, 0.0, 0.0], color: sapling, roughness: 0.88, metallic: 0.0, shading: "smooth" },
+
+    // === CLAY-CHINKED INNER WALL CORE ===
+    { key: "wall_core", shape: "box", width: 4.60, height: 2.04, depth: 2.98, translation: [0.0, 1.22, 0.0], color: clay, roughness: 0.94, metallic: 0.0 },
+
+    // Corner round eucalypt posts & top wall plates
+    { key: "post_fl", mesh: cyl, scale: [0.105, 2.24, 0.105], translation: [-2.34, 1.24, 1.54], color: sapling, roughness: 0.86, metallic: 0.0, shading: "smooth" },
+    { key: "post_fr", mesh: cyl, scale: [0.105, 2.24, 0.105], translation: [2.34, 1.24, 1.54], color: sapling, roughness: 0.86, metallic: 0.0, shading: "smooth" },
+    { key: "post_bl", mesh: cyl, scale: [0.105, 2.24, 0.105], translation: [-2.34, 1.24, -1.54], color: sapling, roughness: 0.86, metallic: 0.0, shading: "smooth" },
+    { key: "post_br", mesh: cyl, scale: [0.105, 2.24, 0.105], translation: [2.34, 1.24, -1.54], color: sapling, roughness: 0.86, metallic: 0.0, shading: "smooth" },
+    { key: "plate_front", mesh: cyl, scale: [0.09, 4.96, 0.09], translation: [0.0, 2.26, 1.54], rotation: [0.0, 0.0, 1.5708], color: sapling, roughness: 0.86, metallic: 0.0, shading: "smooth" },
+    { key: "plate_back", mesh: cyl, scale: [0.09, 4.96, 0.09], translation: [0.0, 2.26, -1.54], rotation: [0.0, 0.0, 1.5708], color: sapling, roughness: 0.86, metallic: 0.0, shading: "smooth" },
+
+    // === FRONT VERTICAL SPLIT SLABS (left of door: x=-2.05..-0.40) ===
+    { key: "fslab_0", shape: "box", width: 0.24, height: 2.02, depth: 0.10, translation: [-2.06, 1.22, 1.52], color: slab_a, roughness: 0.86, metallic: 0.0 },
+    { key: "fslab_1", shape: "box", width: 0.24, height: 2.02, depth: 0.11, translation: [-1.78, 1.22, 1.52], color: slab_b, roughness: 0.88, metallic: 0.0 },
+    { key: "fslab_2", shape: "box", width: 0.24, height: 2.02, depth: 0.10, translation: [-1.50, 1.22, 1.52], color: slab_a, roughness: 0.86, metallic: 0.0 },
+    { key: "fslab_3", shape: "box", width: 0.24, height: 2.02, depth: 0.11, translation: [-1.22, 1.22, 1.52], color: slab_b, roughness: 0.88, metallic: 0.0 },
+    { key: "fslab_4", shape: "box", width: 0.24, height: 2.02, depth: 0.10, translation: [-0.94, 1.22, 1.52], color: slab_a, roughness: 0.86, metallic: 0.0 },
+    { key: "fslab_5", shape: "box", width: 0.24, height: 2.02, depth: 0.11, translation: [-0.66, 1.22, 1.52], color: slab_b, roughness: 0.88, metallic: 0.0 },
+    { key: "fslab_6", shape: "box", width: 0.22, height: 2.02, depth: 0.10, translation: [-0.39, 1.22, 1.52], color: slab_a, roughness: 0.86, metallic: 0.0 },
+
+    // Front vertical slabs between door and window + right of window
+    { key: "fslab_7", shape: "box", width: 0.24, height: 2.02, depth: 0.11, translation: [0.88, 1.22, 1.52], color: slab_b, roughness: 0.88, metallic: 0.0 },
+    { key: "fslab_8", shape: "box", width: 0.24, height: 2.02, depth: 0.10, translation: [2.06, 1.22, 1.52], color: slab_a, roughness: 0.86, metallic: 0.0 },
+    { key: "fslab_win_below", shape: "box", width: 0.72, height: 0.90, depth: 0.10, translation: [1.46, 0.66, 1.52], color: slab_a, roughness: 0.86, metallic: 0.0 },
+    { key: "fslab_win_above", shape: "box", width: 0.72, height: 0.36, depth: 0.10, translation: [1.46, 2.04, 1.52], color: slab_b, roughness: 0.88, metallic: 0.0 },
+
+    // === BACK & RIGHT GABLE VERTICAL SLABS ===
+    { key: "bslab_0", shape: "box", width: 0.44, height: 2.02, depth: 0.10, translation: [-1.96, 1.22, -1.52], color: slab_a, roughness: 0.86, metallic: 0.0 },
+    { key: "bslab_1", shape: "box", width: 0.44, height: 2.02, depth: 0.11, translation: [-1.46, 1.22, -1.52], color: slab_b, roughness: 0.88, metallic: 0.0 },
+    { key: "bslab_2", shape: "box", width: 0.44, height: 2.02, depth: 0.10, translation: [-0.96, 1.22, -1.52], color: slab_a, roughness: 0.86, metallic: 0.0 },
+    { key: "bslab_3", shape: "box", width: 0.44, height: 2.02, depth: 0.11, translation: [-0.46, 1.22, -1.52], color: slab_b, roughness: 0.88, metallic: 0.0 },
+    { key: "bslab_4", shape: "box", width: 0.44, height: 2.02, depth: 0.10, translation: [0.04, 1.22, -1.52], color: slab_a, roughness: 0.86, metallic: 0.0 },
+    { key: "bslab_5", shape: "box", width: 0.44, height: 2.02, depth: 0.11, translation: [0.54, 1.22, -1.52], color: slab_b, roughness: 0.88, metallic: 0.0 },
+    { key: "bslab_6", shape: "box", width: 0.44, height: 2.02, depth: 0.10, translation: [1.04, 1.22, -1.52], color: slab_a, roughness: 0.86, metallic: 0.0 },
+    { key: "bslab_7", shape: "box", width: 0.44, height: 2.02, depth: 0.11, translation: [1.54, 1.22, -1.52], color: slab_b, roughness: 0.88, metallic: 0.0 },
+    { key: "bslab_8", shape: "box", width: 0.44, height: 2.02, depth: 0.10, translation: [2.00, 1.22, -1.52], color: slab_a, roughness: 0.86, metallic: 0.0 },
+
+    { key: "rslab_0", shape: "box", width: 0.10, height: 2.02, depth: 0.42, translation: [2.32, 1.22, -1.20], color: slab_a, roughness: 0.86, metallic: 0.0 },
+    { key: "rslab_1", shape: "box", width: 0.11, height: 2.02, depth: 0.42, translation: [2.32, 1.22, -0.72], color: slab_b, roughness: 0.88, metallic: 0.0 },
+    { key: "rslab_2", shape: "box", width: 0.10, height: 2.02, depth: 0.42, translation: [2.32, 1.22, -0.24], color: slab_a, roughness: 0.86, metallic: 0.0 },
+    { key: "rslab_3", shape: "box", width: 0.11, height: 2.02, depth: 0.42, translation: [2.32, 1.22, 0.24], color: slab_b, roughness: 0.88, metallic: 0.0 },
+    { key: "rslab_4", shape: "box", width: 0.10, height: 2.02, depth: 0.42, translation: [2.32, 1.22, 0.72], color: slab_a, roughness: 0.86, metallic: 0.0 },
+    { key: "rslab_5", shape: "box", width: 0.11, height: 2.02, depth: 0.42, translation: [2.32, 1.22, 1.20], color: slab_b, roughness: 0.88, metallic: 0.0 },
+
+    // === DOORWAY RECESS & LEDGED SLAB DOOR (x = 0.24) ===
+    { key: "door_recess", shape: "box", width: 0.90, height: 1.88, depth: 0.10, translation: [0.24, 1.16, 1.51], color: interior, roughness: 0.95, metallic: 0.0 },
+    { key: "door_leaf", shape: "box", width: 0.78, height: 1.80, depth: 0.06, translation: [0.24, 1.12, 1.54], color: door_wood, roughness: 0.84, metallic: 0.02 },
+    { key: "door_jamb_l", shape: "box", width: 0.09, height: 1.92, depth: 0.14, translation: [-0.20, 1.18, 1.55], color: slab_b, roughness: 0.85, metallic: 0.0 },
+    { key: "door_jamb_r", shape: "box", width: 0.09, height: 1.92, depth: 0.14, translation: [0.68, 1.18, 1.55], color: slab_b, roughness: 0.85, metallic: 0.0 },
+    { key: "door_lintel", shape: "box", width: 1.00, height: 0.10, depth: 0.15, translation: [0.24, 2.13, 1.55], color: slab_b, roughness: 0.85, metallic: 0.0 },
+    { key: "door_hinge_top", shape: "box", width: 0.42, height: 0.055, depth: 0.03, translation: [0.06, 1.72, 1.58], color: iron, roughness: 0.50, metallic: 0.82 },
+    { key: "door_hinge_bot", shape: "box", width: 0.42, height: 0.055, depth: 0.03, translation: [0.06, 0.54, 1.58], color: iron, roughness: 0.50, metallic: 0.82 },
+
+    // === WINDOW OPENING & HINGED SHUTTER (x = 1.46) ===
+    { key: "window_recess", shape: "box", width: 0.60, height: 0.66, depth: 0.12, translation: [1.46, 1.46, 1.52], color: interior, roughness: 0.96, metallic: 0.0 },
+    { key: "window_sill", shape: "box", width: 0.70, height: 0.07, depth: 0.16, translation: [1.46, 1.12, 1.56], color: slab_b, roughness: 0.86, metallic: 0.0 },
+    { key: "window_shutter", shape: "box", width: 0.54, height: 0.62, depth: 0.05, translation: [2.04, 1.46, 1.60], color: door_wood, roughness: 0.84, metallic: 0.02 },
+
+    // === GABLE END TRIANGULAR INFILLS (stepped horizontal boards) ===
+    { key: "gable_l_0", shape: "box", width: 0.12, height: 0.30, depth: 2.70, translation: [-2.30, 2.38, 0.0], color: slab_b, roughness: 0.88, metallic: 0.0 },
+    { key: "gable_l_1", shape: "box", width: 0.12, height: 0.30, depth: 2.00, translation: [-2.30, 2.66, 0.0], color: slab_a, roughness: 0.88, metallic: 0.0 },
+    { key: "gable_l_2", shape: "box", width: 0.12, height: 0.30, depth: 1.25, translation: [-2.30, 2.94, 0.0], color: slab_b, roughness: 0.88, metallic: 0.0 },
+    { key: "gable_l_3", shape: "box", width: 0.12, height: 0.28, depth: 0.55, translation: [-2.30, 3.20, 0.0], color: slab_a, roughness: 0.88, metallic: 0.0 },
+
+    { key: "gable_r_0", shape: "box", width: 0.12, height: 0.30, depth: 2.70, translation: [2.30, 2.38, 0.0], color: slab_b, roughness: 0.88, metallic: 0.0 },
+    { key: "gable_r_1", shape: "box", width: 0.12, height: 0.30, depth: 2.00, translation: [2.30, 2.66, 0.0], color: slab_a, roughness: 0.88, metallic: 0.0 },
+    { key: "gable_r_2", shape: "box", width: 0.12, height: 0.30, depth: 1.25, translation: [2.30, 2.94, 0.0], color: slab_b, roughness: 0.88, metallic: 0.0 },
+    { key: "gable_r_3", shape: "box", width: 0.12, height: 0.28, depth: 0.55, translation: [2.30, 3.20, 0.0], color: slab_a, roughness: 0.88, metallic: 0.0 },
+
+    // === PITCHED GABLE STRINGYBARK ROOF ===
+    // Ridge at (y=3.45, z=0), eaves at (y=2.12, z=+-1.92), pitch = 0.606 rad (~34.7 deg)
+    { key: "roof_slope_front", shape: "box", width: 5.26, height: 0.10, depth: 2.36, translation: [0.0, 2.78, 0.96], rotation: [0.606, 0.0, 0.0], color: bark, roughness: 0.91, metallic: 0.0 },
+    { key: "roof_slope_back", shape: "box", width: 5.26, height: 0.10, depth: 2.36, translation: [0.0, 2.78, -0.96], rotation: [-0.606, 0.0, 0.0], color: bark_dark, roughness: 0.91, metallic: 0.0 },
+    { key: "roof_ridge_cap", shape: "box", width: 5.30, height: 0.12, depth: 0.26, translation: [0.0, 3.44, 0.0], color: bark_dark, roughness: 0.92, metallic: 0.0 },
+
+    // Crossed sapling rider poles & horizontal weighting poles on bark roof
+    { key: "rider_f1", mesh: cyl, scale: [0.045, 2.52, 0.045], translation: [-1.75, 2.86, 0.92], rotation: [-0.965, 0.0, 0.0], color: sapling, roughness: 0.86, metallic: 0.0, shading: "smooth" },
+    { key: "rider_f2", mesh: cyl, scale: [0.045, 2.52, 0.045], translation: [-0.55, 2.86, 0.92], rotation: [-0.965, 0.0, 0.0], color: sapling, roughness: 0.86, metallic: 0.0, shading: "smooth" },
+    { key: "rider_f3", mesh: cyl, scale: [0.045, 2.52, 0.045], translation: [0.65, 2.86, 0.92], rotation: [-0.965, 0.0, 0.0], color: sapling, roughness: 0.86, metallic: 0.0, shading: "smooth" },
+    { key: "rider_f4", mesh: cyl, scale: [0.045, 2.52, 0.045], translation: [1.85, 2.86, 0.92], rotation: [-0.965, 0.0, 0.0], color: sapling, roughness: 0.86, metallic: 0.0, shading: "smooth" },
+
+    { key: "rider_b1", mesh: cyl, scale: [0.045, 2.52, 0.045], translation: [-1.75, 2.86, -0.92], rotation: [0.965, 0.0, 0.0], color: sapling, roughness: 0.86, metallic: 0.0, shading: "smooth" },
+    { key: "rider_b2", mesh: cyl, scale: [0.045, 2.52, 0.045], translation: [-0.55, 2.86, -0.92], rotation: [0.965, 0.0, 0.0], color: sapling, roughness: 0.86, metallic: 0.0, shading: "smooth" },
+    { key: "rider_b3", mesh: cyl, scale: [0.045, 2.52, 0.045], translation: [0.65, 2.86, -0.92], rotation: [0.965, 0.0, 0.0], color: sapling, roughness: 0.86, metallic: 0.0, shading: "smooth" },
+    { key: "rider_b4", mesh: cyl, scale: [0.045, 2.52, 0.045], translation: [1.85, 2.86, -0.92], rotation: [0.965, 0.0, 0.0], color: sapling, roughness: 0.86, metallic: 0.0, shading: "smooth" },
+
+    { key: "weight_pole_f1", mesh: cyl, scale: [0.04, 5.34, 0.04], translation: [0.0, 2.42, 1.56], rotation: [0.0, 0.0, 1.5708], color: sapling, roughness: 0.86, metallic: 0.0, shading: "smooth" },
+    { key: "weight_pole_f2", mesh: cyl, scale: [0.04, 5.34, 0.04], translation: [0.0, 2.94, 0.82], rotation: [0.0, 0.0, 1.5708], color: sapling, roughness: 0.86, metallic: 0.0, shading: "smooth" },
+    { key: "weight_pole_b1", mesh: cyl, scale: [0.04, 5.34, 0.04], translation: [0.0, 2.42, -1.56], rotation: [0.0, 0.0, 1.5708], color: sapling, roughness: 0.86, metallic: 0.0, shading: "smooth" },
+    { key: "weight_pole_b2", mesh: cyl, scale: [0.04, 5.34, 0.04], translation: [0.0, 2.94, -0.82], rotation: [0.0, 0.0, 1.5708], color: sapling, roughness: 0.86, metallic: 0.0, shading: "smooth" },
+
+    // === MASSIVE STONE GABLE CHIMNEY (left gable, x = -2.72) ===
+    { key: "chimney_base", shape: "box", width: 1.06, height: 1.76, depth: 1.58, translation: [-2.72, 0.96, 0.0], color: stone, roughness: 0.92, metallic: 0.0 },
+    { key: "chimney_shoulder", shape: "box", width: 0.92, height: 0.62, depth: 1.24, translation: [-2.70, 2.12, 0.0], color: stone_dark, roughness: 0.93, metallic: 0.0 },
+    { key: "chimney_flue", shape: "box", width: 0.80, height: 1.62, depth: 0.92, translation: [-2.70, 3.22, 0.0], color: stone, roughness: 0.92, metallic: 0.0 },
+    { key: "chimney_cap", shape: "box", width: 0.90, height: 0.16, depth: 1.02, translation: [-2.70, 4.08, 0.0], color: stone_dark, roughness: 0.93, metallic: 0.0 },
+    { key: "chimney_flue_void", shape: "box", width: 0.44, height: 0.08, depth: 0.56, translation: [-2.70, 4.14, 0.0], color: interior, roughness: 0.96, metallic: 0.0 },
+
+    // === FRONT HITCHING RAIL (in front of left facade) ===
+    { key: "hitch_post_l", mesh: cyl, scale: [0.055, 1.04, 0.055], translation: [-1.42, 0.56, 2.28], color: sapling, roughness: 0.88, metallic: 0.0, shading: "smooth" },
+    { key: "hitch_post_r", mesh: cyl, scale: [0.055, 1.04, 0.055], translation: [-0.36, 0.56, 2.28], color: sapling, roughness: 0.88, metallic: 0.0, shading: "smooth" },
+    { key: "hitch_rail_top", mesh: cyl, scale: [0.05, 1.38, 0.05], translation: [-0.89, 0.98, 2.28], rotation: [0.0, 0.0, 1.5708], color: sapling, roughness: 0.88, metallic: 0.0, shading: "smooth" }
+  ]
+});
+
+let asset = {
+  files: [
+    { key: "monaro_slab_hut_v0.10d", resource: hut.container_10d },
+    { key: "monaro_slab_hut_turntable.png", resource: hut.turntable_png },
+    { key: "monaro_slab_hut_blueprint.svg", resource: hut.blueprint_svg }
+  ]
+};

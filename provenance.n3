@@ -1,0 +1,63 @@
+# Copyright (c) 2026 Timothy Charles Holborn
+# License: CC-BY-NC-ND-4.0 during development transitioning to Permissive Commons (PC-PAYDOWN-1.0)
+# Reference: https://github.com/mediaprophet/license
+
+@prefix poiesis: <https://qualia.poiesis.org/ontology#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix hist: <https://history.civics.au/ontology#> .
+
+<https://qualia.poiesis.org/entities/monaro-slab-hut-1834>
+    a poiesis:MadeWorldArtefact, poiesis:ModeAArchetype ;
+    dct:title "1830s Australian Colonial Monaro Slab-and-Bark Stockman's Hut"@en ;
+    dct:creator "Timothy Charles Holborn" ;
+    dct:rights "Copyright (c) 2026 Timothy Charles Holborn. Protected under UDHR Article 27(2) and ICESCR Article 15(1)(c) moral and material interests of the author."@en ;
+    spdx:licenseDeclared "CC-BY-NC-ND-4.0" ;
+    odrl:hasPolicy <https://github.com/mediaprophet/license#PC-PAYDOWN-1.0> ;
+    poiesis:epochFrom "1830"^^xsd:gYear ;
+    poiesis:epochTo "1845"^^xsd:gYear ;
+    poiesis:epistemicClass "EMPIRICAL" ;
+    prov:wasDerivedFrom
+        <https://history.civics.au/sources/lhotsky-1834-journey> ,
+        <https://history.civics.au/sources/bath-1834-kuma-return> ,
+        <https://history.civics.au/sources/ryrie-1840-monaro-journal> ;
+    poiesis:sharedAcrossExhibit
+        <https://history.civics.au/places/kariwon-currawang> ,
+        <https://history.civics.au/places/mutong> ,
+        <https://history.civics.au/places/delegate> ;
+    poiesis:constituencyMechanism "AREF/IOVR/INST" .
+
+<https://history.civics.au/sources/lhotsky-1834-journey>
+    a prov:Entity, hist:HistoricalPrimarySource ;
+    dct:title "A Journey from Sydney to the Australian Alps"@en ;
+    dct:creator "Dr. John Lhotsky" ;
+    dct:issued "1834"^^xsd:gYear ;
+    dct:description "First-hand 1834 observations of vernacular split-slab and bark-roofed stockmen's huts encountered across the Monaro plains and southern tableland stations."@en .
+
+<https://history.civics.au/sources/bath-1834-kuma-return>
+    a prov:Entity, hist:HistoricalPrimarySource ;
+    dct:title "Bath's 1834 Kuma (Cooma) Station Return"@en ;
+    dct:issued "1834"^^xsd:gYear ;
+    dct:description "Contemporary 1834 administrative and pastoral return documenting early Monaro station improvements, slab huts, and stockmen's quarters around Kuma (Cooma)."@en .
+
+<https://history.civics.au/sources/ryrie-1840-monaro-journal>
+    a prov:Entity, hist:HistoricalPrimarySource ;
+    dct:title "Stewart Ryrie Monaro Journal (1840)"@en ;
+    dct:creator "Stewart Ryrie" ;
+    dct:issued "1840"^^xsd:gYear ;
+    dct:description "1840 field observations of Monaro pastoral outstations, slab-and-bark hut construction, stone-and-clay chimneys, and regional settlement layout."@en .
+
+<https://history.civics.au/places/kariwon-currawang>
+    a hist:HistoricalPlace ;
+    dct:title "Kariwon / Currawang Station"@en .
+
+<https://history.civics.au/places/mutong>
+    a hist:HistoricalPlace ;
+    dct:title "Mutong Outstation"@en .
+
+<https://history.civics.au/places/delegate>
+    a hist:HistoricalPlace ;
+    dct:title "Delegate River Station"@en .

@@ -1,0 +1,88 @@
+# Copyright (c) 2026 Timothy Charles Holborn
+# License: CC-BY-NC-ND-4.0 during development, transitioning to Permissive Commons (PC-PAYDOWN-1.0)
+# Reference: https://github.com/mediaprophet/license
+
+schema: "yaml-ld-q42/v2"
+"@id": "https://qualia.poiesis.org/entities/monaro-slab-hut-1834"
+"@type": "HypermediaAssetManifest"
+name: "monaro-slab-hut-1834"
+slug: "monaro-slab-hut-1834"
+title: "1830s Australian Colonial Monaro Slab-and-Bark Stockman's Hut"
+domain: "made_world"
+fiction: false
+export_ai_tools: true
+dcterms:title: "1830s Australian Colonial Monaro Slab-and-Bark Stockman's Hut"
+dcterms:creator: "Timothy Charles Holborn"
+dcterms:license: "CC-BY-NC-ND-4.0"
+dcterms:rights: "Copyright (c) 2026 Timothy Charles Holborn. CC BY-NC-ND 4.0 during development transitioning to Permissive Commons (PC-PAYDOWN-1.0, https://github.com/mediaprophet/license)."
+human_rights_governance:
+  agreement_basis: "Permissive Commons (PC-PAYDOWN-1.0) and UDHR Article 27(2) / ICESCR Article 15(1)(c)"
+  moral_rights_protected: true
+  human_agency_custody: "natural_person_author_stewardship"
+reusable_library:
+  library_scope: "history.civics.au"
+  multi_project_shared: true
+  constituency_mode: "two_tier_10d_v2"
+  archetype_mode: "Mode-A"
+  instance_composition: "Mode-B AREF/IOVR/INST"
+  shared_exhibit_targets:
+    - id: "kariwon_currawang"
+      label: "Kariwon / Currawang Stock Station (1834)"
+      iovr_profile: "single_room_split_slab_stringybark_roof_fieldstone_hearth"
+    - id: "mutong"
+      label: "Mutong Outstation (1834)"
+      iovr_profile: "high_country_weathered_slab_chimney_extension"
+    - id: "delegate"
+      label: "Delegate River Station (1834-1840)"
+      iovr_profile: "extended_verandah_bark_roof_stockyard_adjacent"
+holographic_10d_v2:
+  primary_section: "HOLO (0x0306)"
+  mode_a_archetype: "dist/monaro-slab-hut-1834-archetype.10d"
+  mode_b_aref_inst_parts:
+    - id: "vertical_timber_slabs"
+      aref_uri: "poiesis://monaro-slab-hut-1834/parts/vertical-timber-slabs.10d"
+      role: "Hand-split eucalypt wall slabs set into grooved bottom plates and mortised top wall-plates"
+    - id: "stringybark_roof_sheets"
+      aref_uri: "poiesis://monaro-slab-hut-1834/parts/stringybark-roof-sheets.10d"
+      role: "Flattened overlapping stringybark roof sheets weighted with sapling rider poles and rawhide ties"
+    - id: "sapling_frame_and_rafters"
+      aref_uri: "poiesis://monaro-slab-hut-1834/parts/sapling-frame-and-rafters.10d"
+      role: "Round eucalypt corner posts, wall plates, ridgepole, rafters, and battens"
+    - id: "stone_and_clay_chimney"
+      aref_uri: "poiesis://monaro-slab-hut-1834/parts/stone-and-clay-chimney.10d"
+      role: "Dry-laid Monaro granite/basalt fireplace base with pug-and-slab chimney flue"
+    - id: "earth_floor_and_hearth"
+      aref_uri: "poiesis://monaro-slab-hut-1834/parts/earth-floor-and-hearth.10d"
+      role: "Rammed earth floor and flagstone hearth pad with iron pot-hook"
+    - id: "slab_door_and_shutter"
+      aref_uri: "poiesis://monaro-slab-hut-1834/parts/slab-door-and-shutter.10d"
+      role: "Ledged timber slab door on leather/iron strap hinges and hinged bark window shutter"
+computational_strata:
+  L0: "continuum_monaro_granite_soil_foundation_and_thermal_mass_m64"
+  L1: "rigid_structural_timber_slabs_rafters_and_hinged_door_skl2"
+  L2: "soft_body_greenhide_lashings_clay_chinking_and_smoke_plume_fluid"
+  L3: "material_chemistry_seasoned_eucalypt_bark_tannins_clay_pug_and_ash_bsdf"
+  L4: "biological_fibrous_eucalypt_bark_and_timber_weathering_grain"
+  L5: "ecological_and_pastoral_monaro_station_settlement_socket_graph"
+  L6QuantumPhysics: "principled_bsdf_photonic_pbr_and_emf_thermal_radiation_coupling"
+artifacts:
+  hmc: "dist/monaro-slab-hut-1834.hmc"
+  primary_10d: "dist/monaro-slab-hut-1834-archetype.10d"
+  provenance_n3: "provenance.n3"
+  colab_burst_spec: "colab_burst_spec.json"
+odrl_policy:
+  policy_id: "PC-PAYDOWN-1.0"
+  development_license: "CC-BY-NC-ND-4.0"
+  transition_license: "PC-PAYDOWN-1.0"
+  license_reference: "https://github.com/mediaprophet/license"
+  attribution_required: true
+  free_for_natural_persons: true
+  perpetual_fees_prohibited: true
+  author_attribution: "Copyright (c) 2026 Timothy Charles Holborn (CC BY-NC-ND 4.0 / PC-PAYDOWN-1.0)"
+maturity_tier: "M0"
+provenance:
+  primary_sources:
+    - "Dr. John Lhotsky, A Journey from Sydney to the Australian Alps (1834-1835)"
+    - "Bath's 1834 Kuma (Cooma) Station Return"
+    - "Stewart Ryrie, Monaro and High Country Journal (1840)"
+  epistemic_class: "EMPIRICAL"
